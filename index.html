@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toyota Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="logo-dot"></span>
+    <span class="brand-text">TOYOTA</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showLogin()">Login</button>
+</nav>
+
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1 class="hero-title">Toyota<br><span>Management</span><br>System</h1>
+    <p class="hero-desc">Manage customers, vehicles & sales easily.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="showLogin()">Get Started</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="section-title">About</h2>
+    <p class="text">Toyota Management System — Manages customers, vehicles and sales. CONNECTED TO DATABASE.</p>
+    <div class="about-meta">
+      <div class="meta-box"><span>Developer</span><strong>Fiza Nasir</strong></div>
+      <div class="meta-box"><span>Reg. No</span><strong>2024-AG-7856</strong></div>
+      <div class="meta-box"><span>Program</span><strong>BS Computer Science</strong></div>
+      <div class="meta-box"><span>Campus</span><strong>UAF, PARS</strong></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="features" id="features">
+  <div class="container">
+    <h2 class="section-title">Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <strong>Customer Management</strong>
+        <p>ADD, UPDATE AND DELETE CUSTOMERS</p>
+      </div>
+      <div class="feature-card">
+        <strong>Vehicle Management</strong>
+        <p>MANAGE VEHICLE RECORD</p>
+      </div>
+      <div class="feature-card">
+        <strong>Sales Tracking</strong>
+        <p>RECORD EVERY SALE</p>
+      </div>
+      <div class="feature-card">
+        <strong>Sales Report</strong>
+        <p>VIEW REPORT CUSTOMER WISE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact</h2>
+    <form onsubmit="handleContact(event)">
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Message"></textarea>
+      <button class="btn-primary" style="margin-top:10px;">Send</button>
+    </form>
+  </div>
+</section>
+
+
+
+
+<div class="modal-overlay" id="loginModal" onclick="hideLogin(event)">
+  <div class="modal">
+    <h2>Login</h2>
+    <form onsubmit="doLogin(event)">
+      <input id="username" placeholder="Username" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button class="btn-primary" style="margin-top:10px;width:100%">Login</button>
+    </form>
+    <p onclick="showSignup()" style="cursor:pointer;color:#EB0A1E;margin-top:12px;font-size:14px;">
+      DONT HAVE AN ACOOUNT? SIGN UP NOW!
+    </p>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="signupModal" onclick="hideSignup(event)">
+  <div class="modal">
+    <h2>Signup</h2>
+    <form onsubmit="doSignup(event)">
+      <input id="s_name" placeholder="Full Name" required>
+      <input id="s_email" placeholder="Email">
+      <input id="s_user" placeholder="Username" required>
+      <input id="s_pass" type="password" placeholder="Password" required>
+      <select id="s_role">
+        <option value="employee">Employee</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button class="btn-primary" style="margin-top:10px;width:100%">Signup</button>
+    </form>
+    <p onclick="showLogin()" style="cursor:pointer;color:#EB0A1E;margin-top:12px;font-size:14px;">
+      ALREADY HAVE AN ACCOUNT? LOGIN!
+    </p>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="dashModal" onclick="hideDash(event)">
+  <div class="modal modal-wide">
+    <div class="dash-top">
+      <h2>Dashboard</h2>
+      <span id="roleTag" class="role-tag"></span>
+    </div>
+
+    <div class="dash-cards">
+      <div class="dash-card">
+        <span class="dc-label">Customers</span>
+        <span class="dc-num" id="c1">—</span>
+      </div>
+      <div class="dash-card">
+        <span class="dc-label">Vehicles</span>
+        <span class="dc-num" id="c2">—</span>
+      </div>
+      <div class="dash-card">
+        <span class="dc-label">Sales</span>
+        <span class="dc-num" id="c3">—</span>
+      </div>
+      <div class="dash-card">
+        <span class="dc-label">Revenue</span>
+        <span class="dc-num" id="c4">—</span>
+      </div>
+    </div>
+
+    <div id="dashActions"></div>
+    <p onclick="hideDash()" style="color:#EB0A1E;cursor:pointer;margin-top:15px;font-size:13px;">✕ Close</p>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="custModal" onclick="closeCust(event)">
+  <div class="modal modal-wide">
+    <h2>Customers</h2>
+
+    
+    <div class="crud-form">
+      <input id="cust_id" type="hidden">
+      <input id="cust_name" placeholder="Customer Name" required>
+      <input id="cust_contact" placeholder="Contact Number" required>
+      <div class="form-btns">
+        <button class="btn-primary" onclick="saveCustomer()">Save</button>
+        <button class="btn-outline" onclick="clearCustForm()">Clear</button>
+      </div>
+    </div>
+
+    
+    <table class="data-table" id="custTable">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Contact</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="custBody"></tbody>
+    </table>
+
+    <p onclick="closeCust()" style="color:#EB0A1E;cursor:pointer;margin-top:15px;font-size:13px;">✕ Close</p>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="vehModal" onclick="closeVeh(event)">
+  <div class="modal modal-wide">
+    <h2>Vehicles</h2>
+
+    
+    <div class="crud-form">
+      <input id="veh_id" type="hidden">
+      <input id="veh_model" placeholder="Model Name">
+      <input id="veh_price" type="number" placeholder="Price (PKR)">
+      <input id="veh_stock" type="number" placeholder="Stock" value="1">
+      <div class="form-btns">
+        <button class="btn-primary" onclick="saveVehicle()">Save</button>
+        <button class="btn-outline" onclick="clearVehForm()">Clear</button>
+      </div>
+    </div>
+
+    
+    <table class="data-table" id="vehTable">
+      <thead>
+        <tr><th>ID</th><th>Model</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="vehBody"></tbody>
+    </table>
+
+    <p onclick="closeVeh()" style="color:#EB0A1E;cursor:pointer;margin-top:15px;font-size:13px;">✕ Close</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="saleModal" onclick="closeSale(event)">
+  <div class="modal modal-wide">
+    <h2>Sales</h2>
+
+    
+    <div class="crud-form">
+      <select id="sale_cust"><option value=""> CHOOSE CUSTOMER </option></select>
+      <select id="sale_veh"><option value=""> CHOOSE VEHICLE </option></select>
+      <input id="sale_amount" type="number" placeholder="Amount (PKR)">
+      <div class="form-btns">
+        <button class="btn-primary" onclick="saveSale()">Record Sale</button>
+      </div>
+    </div>
+
+    
+    <table class="data-table" id="saleTable">
+      <thead>
+        <tr><th>ID</th><th>Customer</th><th>Vehicle</th><th>Amount</th><th>Date</th><th>Del</th></tr>
+      </thead>
+      <tbody id="saleBody"></tbody>
+    </table>
+
+    <p onclick="closeSale()" style="color:#EB0A1E;cursor:pointer;margin-top:15px;font-size:13px;">✕ Close</p>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="reportModal" onclick="closeReport(event)">
+  <div class="modal modal-wide">
+    <h2>Sales Report</h2>
+    <table class="data-table" id="reportTable">
+      <thead>
+        <tr><th>Customer</th><th>Total Sales</th><th>Total Amount</th></tr>
+      </thead>
+      <tbody id="reportBody"></tbody>
+    </table>
+    <p onclick="closeReport()" style="color:#EB0A1E;cursor:pointer;margin-top:15px;font-size:13px;">✕ Close</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
